@@ -18,14 +18,14 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker Image'
-                sh 'sudo docker build -t simplewebsite:latest .'
+                sh 'docker build -t simplewebsite:latest .'
             }
         }
 
         stage('Verify Docker Image') {
             steps {
                 echo 'Verifying Docker Image'
-                sh 'sudo docker images'
+                sh 'docker images'
             }
         }
 
@@ -33,8 +33,8 @@ pipeline {
             steps {
                 echo 'Pushing image to Docker Hub'
                 sh '''
-                    sudo docker tag simplewebsite:latest trivenib19/simplewebsite:latest
-                    sudo docker push trivenib19/simplewebsite:latest
+                    docker tag simplewebsite:latest trivenib19/simplewebsite:latest
+                    docker push trivenib19/simplewebsite:latest
                 '''
             }
         }
@@ -43,10 +43,10 @@ pipeline {
             steps {
                 echo 'Deploying Website Container'
                 sh '''
-                    sudo docker stop simplewebsite || true
-                    sudo docker rm simplewebsite || true
+                    docker stop simplewebsite || true
+                    docker rm simplewebsite || true
 
-                    sudo docker run -d \
+                    docker run -d \
                     --name simplewebsite \
                     -p 8081:80 \
                     simplewebsite:latest
@@ -57,7 +57,7 @@ pipeline {
         stage('Verify Deployment') {
             steps {
                 echo 'Checking Running Container'
-                sh 'sudo docker ps'
+                sh 'docker ps'
             }
         }
     }
