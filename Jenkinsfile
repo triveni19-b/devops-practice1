@@ -30,12 +30,19 @@ pipeline {
         }
 
         stage('Push Image to Docker Hub') {
-            steps {
-                echo 'Pushing image to Docker Hub'
-                sh '''
-                    docker tag simplewebsite:latest trivenib19/simplewebsite:latest
-                    docker push trivenib19/simplewebsite:latest
-                '''
+                steps {
+                    echo 'Pushing image to Docker Hub'
+
+                    withCredentials([usernamePassword(
+                        credentialsId: 'dockerhub-credentials',
+                        passwordVariable: 'DOCKER_PASSWORD'
+                    )]) {
+                        sh '''
+                            docker login -u trivenib19 -p "$DOCKER_PASSWORD"
+                            docker tag simplewebsite:latest trivenib19/simplewebsite:latest
+                            docker push trivenib19/simplewebsite:latest
+                        '''
+                    }
             }
         }
 
